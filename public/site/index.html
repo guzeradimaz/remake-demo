@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Remake - окрашивание и косметология на Машерова 18 (демо-концепт)</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Remake, салон красоты, Минск, пр-т Машерова 18: окрашивание, стрижки, косметология. Демо-концепт сайта с расчётом цены окрашивания.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Remake - окрашивание на Машерова 18">
+<meta property="og:description" content="Демо: сайт салона Remake с ценами и расчётом окрашивания по фото.">
+<meta property="og:image" content="https://guzerchuk.site/demo/remake/img/og.jpg">
+<meta property="og:url" content="https://guzerchuk.site/demo/remake/site/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ECEAE6">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2318181A'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle' fill='%23E6D5C8' font-family='Georgia'%3ER%3C/text%3E%3C/svg%3E">
+<script>
+  // Ссылки салона: онлайн-запись (DIKIDI), Telegram и бот расчёта. Поменять здесь - поменяются все кнопки.
+  const BOOKING_URL = "https://dikidi.ru/1942078";
+  const TG_URL = "https://t.me/+375293228228";
+  const BOT_URL = "../bot/";   // в проде: "https://t.me/<имя_бота>"
+</script>
+<script src="../data/data.js"></script>
+<script src="../shared/engine.js"></script>
+<style>
+:root{--ink:var(--text);--r:16px;--gut:16px;--maxw:1120px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--font);overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--gut)}
+h1,h2,h3{font-family:var(--font-head);font-weight:400;letter-spacing:-.005em;line-height:1.05}
+h2{font-size:clamp(32px,6.4vw,48px);margin-bottom:6px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.lead{color:var(--text2);font-size:16px}
+section{padding:44px 0}
+
+.btn{display:inline-flex;width:auto;align-items:center;justify-content:center;gap:8px;height:var(--btn-h);padding:0 22px;border-radius:12px;
+  font:600 15px/1 var(--font);text-decoration:none;border:1px solid transparent;white-space:nowrap;cursor:pointer;transition:background .15s,border-color .15s}
+.btn-primary{background:var(--accent);color:var(--accent-ink)}
+.btn-primary:hover{background:var(--accent-2)}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-ghost{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--accent)}
+.btn-sm{height:40px;padding:0 16px;font-size:14px;border-radius:10px}
+
+header{position:sticky;top:0;z-index:20;background:rgba(236,234,230,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;min-width:0}
+.logo b{font:400 26px/1 var(--font-head);letter-spacing:.06em}
+.demo-badge{white-space:nowrap;display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;background:var(--powder);color:var(--accent-2);font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+nav{display:none;gap:24px;font-size:14px;color:var(--text2)}
+nav a{text-decoration:none}
+nav a:hover{color:var(--accent)}
+
+.hero{padding:22px 0 36px}
+.hero-grid{display:grid;gap:22px}
+.hero h1{font-size:clamp(44px,11vw,80px)}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .lead{margin:12px 0 16px;max-width:480px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--text2);text-decoration:none}
+.chip .star{color:#C9902F}
+.cta{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cta .btn{padding:0 10px}
+.hero-photo{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/3;background:var(--powder)}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.ticket{position:absolute;left:12px;bottom:12px;right:12px;background:var(--surface);border-radius:14px;padding:12px 14px;display:flex;gap:12px;align-items:center}
+.ticket .ic{width:40px;height:40px;border-radius:12px;background:var(--powder);display:grid;place-items:center;font-size:20px;flex:none}
+.ticket b{display:block;font-size:14px}
+.ticket small{display:block;color:var(--muted);font-size:12px}
+
+/* калькулятор */
+.calc{background:var(--surface2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.calc-grid{display:grid;gap:18px;margin-top:18px}
+.q{margin-bottom:16px}
+.q>b{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--text2);margin-bottom:8px}
+.q>b i{font-style:normal;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px}
+.exs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.ex{position:relative;aspect-ratio:1/1;border-radius:12px;overflow:hidden;border:2px solid transparent;background:var(--powder);cursor:pointer;padding:0;font:inherit;color:inherit}
+.ex img{width:100%;height:100%;object-fit:cover}
+.ex span{position:absolute;left:4px;right:4px;bottom:4px;padding:3px 4px;border-radius:6px;background:rgba(255,255,255,.92);font-size:11px;font-weight:700;line-height:1.15}
+.ex.on{border-color:var(--accent)}
+.ex.up{display:grid;place-items:center;text-align:center;background:var(--surface);border:1.5px dashed var(--muted);font-size:12px;font-weight:600;color:var(--text2);padding:6px}
+.ex.up b{display:block;font-size:22px;line-height:1;margin-bottom:4px}
+.ex.up.on{border-style:solid;border-color:var(--accent)}
+.ex.up img{position:absolute;inset:0}
+.now-row{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:13px;color:var(--text2)}
+.now-row label{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:10px;border:1px dashed var(--muted);background:var(--surface);font-weight:600;cursor:pointer}
+.now-row .ok{color:var(--ok);font-weight:700}
+.demo-note{display:none;margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--powder-2);border:1px solid var(--powder);font-size:13px;color:var(--text2)}
+.demo-note.on{display:block}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button{height:40px;padding:0 13px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 14px/1 var(--font);cursor:pointer}
+.opts button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.res{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:grid;gap:8px;align-content:start}
+.res small{color:var(--muted);font-size:13px}
+.res .tech{font-weight:700;font-size:15px}
+.res .sum{font:400 44px/1 var(--font-head);color:var(--accent)}
+.res .time{font-weight:600}
+.res .params{color:var(--text2);font-size:14px}
+.res .honest{font-size:13px;color:var(--text2);background:var(--powder-2);border-radius:10px;padding:8px 10px}
+.res .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.res .btns .btn{padding:0 8px;font-size:14px}
+.res .src{font-size:12px;color:var(--muted)}
+
+/* прайс */
+.cats{display:grid;gap:12px;margin-top:18px}
+.cat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.cat h3{padding:12px 16px;background:var(--powder-2);border-bottom:1px solid var(--line);font-size:22px;color:var(--accent-2)}
+.cat ul{list-style:none}
+.cat li{display:flex;justify-content:space-between;gap:12px;padding:11px 16px;border-bottom:1px solid var(--line);align-items:center}
+.cat li:last-child{border-bottom:0}
+.cat li span{font-weight:600}
+.cat li small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+.cat li b{font:400 20px/1 var(--font-head);white-space:nowrap}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+.matrix{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.matrix h3{padding:12px 16px;font-size:22px;color:var(--accent-2);background:var(--powder-2);border-bottom:1px solid var(--line)}
+.matrix table{width:100%;border-collapse:collapse;font-size:13.5px}
+.matrix th,.matrix td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.matrix th:first-child,.matrix td:first-child{text-align:left;white-space:normal;padding-left:16px}
+.matrix td:last-child,.matrix th:last-child{padding-right:16px}
+.matrix thead th{font-size:12px;color:var(--muted);font-weight:600}
+.matrix tr:last-child td{border-bottom:0}
+
+/* отзывы */
+.rate{display:grid;gap:14px;margin-top:18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.rate .big{display:flex;align-items:baseline;gap:12px}
+.rate .big b{font:400 64px/1 var(--font-head)}
+.rate .big span{color:#C9902F;font-size:22px;letter-spacing:2px}
+.rate p{color:var(--text2);font-size:14px}
+
+/* работы */
+.works{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.work{position:relative;aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:var(--powder);border:1px dashed var(--accent);display:flex;align-items:flex-end}
+.work img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.62}
+.work span{position:relative;margin:8px;padding:5px 8px;border-radius:8px;background:var(--surface);font-size:12px;font-weight:600;color:var(--text2)}
+
+/* как найти */
+.map-grid{display:grid;gap:16px;margin-top:18px}
+.map{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);height:280px;background:var(--powder)}
+.map iframe{width:100%;height:100%;border:0;display:block}
+.info{display:grid;gap:12px;align-content:start}
+.line{display:flex;gap:12px;align-items:flex-start}
+.line .ic{width:40px;height:40px;border-radius:12px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;flex:none;font-size:18px}
+.line small{display:block;color:var(--muted);font-size:13px}
+.line a{text-decoration:none;font-weight:600}
+.btn-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+
+footer{border-top:1px solid var(--line);padding:28px 0 100px;font-size:13px;color:var(--muted)}
+footer p+p{margin-top:6px}
+footer a{color:var(--text2)}
+.demo-bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--ink);color:#E9E4DE;padding:10px var(--gut) calc(10px + env(safe-area-inset-bottom))}
+.demo-bar .in{max-width:var(--maxw);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.demo-bar p{font-size:12px;line-height:1.35}
+.demo-bar b{color:#fff}
+.demo-bar .btn{background:var(--accent);color:#fff;height:40px;font-size:14px;padding:0 14px}
+
+@media (max-width:380px){.cta .btn,.res .btns .btn,.btn-grid .btn{font-size:13.5px;padding:0 6px}.opts button{padding:0 10px;font-size:13px}}
+@media (min-width:760px){
+  :root{--gut:24px}
+  section{padding:68px 0}
+  nav{display:flex}
+  .hero{padding:44px 0 60px}
+  .hero-grid{grid-template-columns:1.05fr .95fr;align-items:center;gap:48px}
+  .hero-photo{aspect-ratio:4/5}
+  .cta{display:flex}
+  .calc-grid{grid-template-columns:1.35fr 1fr;gap:32px}
+  .res{position:sticky;top:76px;align-self:start}
+  .exs{grid-template-columns:repeat(5,1fr)}
+  .ex{aspect-ratio:3/4}
+  .cats{grid-template-columns:repeat(3,1fr);align-items:start}
+  .rate{grid-template-columns:auto 1fr auto;align-items:center;gap:28px}
+  .works{grid-template-columns:repeat(4,1fr);gap:12px}
+  .map-grid{grid-template-columns:1.4fr 1fr}
+  .map{height:360px}
+  footer{padding-bottom:90px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top"><b>REMAKE</b><span class="demo-badge">Демо-версия</span></a>
+    <nav>
+      <a href="#calc">Рассчитать окрашивание</a>
+      <a href="#price">Цены</a>
+      <a href="#works">Работы</a>
+      <a href="#find">Как найти</a>
+    </nav>
+    <a class="btn btn-primary btn-sm" data-book href="#">Записаться</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Салон красоты · Минск</div>
+        <h1>Окрашивание на <em>Машерова 18</em></h1>
+        <p class="lead">Узнайте ориентир цены по фото - за минуту, без переписки.</p>
+        <div class="facts">
+          <a class="chip" data-yandex href="#" target="_blank" rel="noopener"><span class="star">★</span> 4.8 на Яндекс.Картах</a>
+          <span class="chip">📍 пр-т Машерова 18</span>
+          <span class="chip">✂️ Волосы · косметология</span>
+        </div>
+        <div class="cta">
+          <a class="btn btn-primary" data-book href="#">Записаться</a>
+          <a class="btn btn-ghost" href="#calc">🎨 Рассчитать</a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img src="../img/hero-foils.jpg" alt="Окрашивание в фольге в салоне (стоковое фото)">
+        <div class="ticket"><div class="ic">📸</div><div><b>«Сколько будет такой балаяж?»</b><small>Фото + 3 вопроса - цена «от-до» и время</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="calc" id="calc">
+    <div class="wrap">
+      <div class="eyebrow">Без переписки</div>
+      <h2>Рассчитать окрашивание</h2>
+      <p class="lead">Пример или своё фото + 3 вопроса.</p>
+      <div class="calc-grid">
+        <div>
+          <div class="q"><b><i>1</i> Что хотите?</b>
+            <div class="exs" id="exs"></div>
+            <div class="now-row"><label>📷 Мои волосы сейчас<input type="file" accept="image/*" id="now" hidden></label><span id="now-ok"></span></div>
+            <div class="demo-note" id="demo-note"><b>Демо:</b> здесь фото не анализируется - выберите технику ниже. В боте технику по фото определяет ИИ.</div>
+          </div>
+          <div class="q"><b><i>2</i> Техника</b><div class="opts" data-key="technique"></div></div>
+          <div class="q"><b><i>3</i> Длина волос</b><div class="opts" data-key="length"></div></div>
+          <div class="q"><b><i>4</i> Густота</b><div class="opts" data-key="density"></div></div>
+          <div class="q"><b><i>5</i> Когда последний раз окрашивали?</b><div class="opts" data-key="last"></div></div>
+        </div>
+        <div class="res" aria-live="polite">
+          <small>Ориентир по прайсу салона (демо, примерно)</small>
+          <div class="tech" id="tech"></div>
+          <div class="sum" id="sum">-</div>
+          <div class="time" id="time"></div>
+          <div class="params" id="params"></div>
+          <div class="honest">Точная цена - после консультации мастера, ориентир такой.</div>
+          <div class="btns">
+            <a class="btn btn-primary" data-book href="#">Записаться</a>
+            <a class="btn btn-ghost" data-tg href="#">Спросить мастера</a>
+          </div>
+          <div class="src" id="src"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="price">
+    <div class="wrap">
+      <div class="eyebrow">Прайс</div>
+      <h2>Цены</h2>
+      <p class="lead">Примерные, точнее скажет мастер.</p>
+    <!-- PRICES:BEGIN (генерируется из bot/config.json: python -m remake_bot.sync_public) -->
+    <div class="cats">
+      <div class="cat"><h3>Волосы</h3><ul>
+        <li><span>Женская стрижка<small>~1 ч</small></span><b>35-50 BYN</b></li>
+        <li><span>Мужская стрижка<small>~45 мин</small></span><b>25-35 BYN</b></li>
+        <li><span>Стрижка чёлки<small>~15 мин</small></span><b>10-15 BYN</b></li>
+        <li><span>Укладка<small>~45 мин</small></span><b>30-45 BYN</b></li>
+        <li><span>Уход для волос<small>~1 ч</small></span><b>40-70 BYN</b></li>
+      </ul></div>
+      <div class="cat"><h3>Окрашивание (до плеч)</h3><ul>
+        <li><span>Однотон<small>~2 ч</small></span><b>80-110 BYN</b></li>
+        <li><span>Тонирование<small>~1 ч 30 мин</small></span><b>60-80 BYN</b></li>
+        <li><span>Мелирование<small>~3 ч</small></span><b>120-160 BYN</b></li>
+        <li><span>AirTouch / балаяж<small>~4 ч 30 мин</small></span><b>200-260 BYN</b></li>
+      </ul></div>
+      <div class="cat"><h3>Косметология</h3><ul>
+        <li><span>Чистка лица<small>~1 ч 30 мин</small></span><b>60-80 BYN</b></li>
+        <li><span>Пилинг<small>~45 мин</small></span><b>50-80 BYN</b></li>
+        <li><span>Уходовая процедура<small>~1 ч</small></span><b>60-90 BYN</b></li>
+        <li><span>Консультация косметолога<small>~30 мин</small></span><b>20-30 BYN</b></li>
+      </ul></div>
+    </div>
+    <p class="note">Цены примерные (демо). Точную стоимость назовёт мастер на консультации.</p>
+    <!-- PRICES:END -->
+      <div class="matrix"><h3>Окрашивание по длине</h3><table id="matrix"></table></div>
+    </div>
+  </section>
+
+  <section id="reviews" class="calc">
+    <div class="wrap">
+      <div class="eyebrow">Отзывы</div>
+      <h2>Что говорят клиенты</h2>
+      <div class="rate">
+        <div class="big"><b>4.8</b><span>★★★★★</span></div>
+        <p>29 отзывов на Яндекс.Картах, свежие - май-июль 2026.</p>
+        <a class="btn btn-dark" data-yandex href="#" target="_blank" rel="noopener">Читать на Яндекс.Картах</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="works">
+    <div class="wrap">
+      <div class="eyebrow">Работы</div>
+      <h2>Окрашивания мастеров</h2>
+      <p class="lead">Сюда - фото из Instagram @remake_minsk. Сейчас стоковые примеры.</p>
+      <div class="works" id="works-grid"></div>
+    </div>
+  </section>
+
+  <section id="find" class="calc">
+    <div class="wrap">
+      <div class="eyebrow">Как найти</div>
+      <h2>Машерова 18</h2>
+      <div class="map-grid">
+        <div class="map"><iframe title="Карта" loading="lazy" src="https://yandex.by/map-widget/v1/?text=%D0%9C%D0%B8%D0%BD%D1%81%D0%BA%2C%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%20%D0%9C%D0%B0%D1%88%D0%B5%D1%80%D0%BE%D0%B2%D0%B0%2018&z=16"></iframe></div>
+        <div class="info">
+          <div class="line"><div class="ic">📍</div><div><b>Минск, пр-т Машерова 18</b><small>Маршрут - в Яндекс.Картах</small></div></div>
+          <div class="line"><div class="ic">💬</div><div><a data-tg href="#">+375 29 322-82-28</a><small>Telegram</small></div></div>
+          <div class="line"><div class="ic">📷</div><div><a href="https://www.instagram.com/remake_minsk/" target="_blank" rel="noopener">@remake_minsk</a><small>Работы и новости</small></div></div>
+          <div class="line"><div class="ic">🗓</div><div><b>По записи</b><small>Свободное время видно в DIKIDI</small></div></div>
+          <div class="btn-grid">
+            <a class="btn btn-primary" data-book href="#">Записаться</a>
+            <a class="btn btn-ghost" data-tg href="#">Telegram</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Демо-концепт, не официальный сайт салона Remake. Цены примерные, фото - стоковые с <a href="../img/CREDITS.txt">Wikimedia Commons</a>.</p>
+    <p>Дмитрий Гузерчук · <a href="https://guzerchuk.site">guzerchuk.site</a></p>
+  </div>
+</footer>
+
+<div class="demo-bar"><div class="in"><p><b>Демо-версия</b> · не официальный сайт Remake</p><a class="btn" href="../">К предложению</a></div></div>
+
+<script>
+(function(){
+'use strict';
+const D = window.REMAKE, CFG = D.config, C = CFG.calc, E = window.RemakeEngine;
+const link = (sel, url, blank) => document.querySelectorAll(sel).forEach(a => { a.href = url; if (blank) { a.target = '_blank'; a.rel = 'noopener'; } });
+link('[data-book]', BOOKING_URL, true);
+link('[data-tg]', TG_URL, true);
+link('[data-yandex]', CFG.business.maps.yandex, true);
+
+/* calculator: same matrix and rules as the bot (bot/config.json -> data/data.js -> shared/engine.js) */
+const st = {technique: 'airtouch', length: 'blades', density: 'medium', last: 'natural', pick: 'balayage', upload: null, now: false};
+const dur = m => { const h = Math.floor(m / 60), r = m % 60; return h && r ? h + ' ч ' + r + ' мин' : h ? h + ' ч' : r + ' мин'; };
+const exs = document.getElementById('exs');
+CFG.examples.forEach(ex => {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'ex'; b.dataset.id = ex.id;
+  b.innerHTML = '<img loading="lazy" alt="" src="../img/' + ex.img + '"><span>' + ex.name + '</span>';
+  b.onclick = () => { st.pick = ex.id; st.technique = ex.technique; draw(); };
+  exs.appendChild(b);
+});
+const up = document.createElement('label'); up.className = 'ex up'; up.dataset.id = 'upload';
+up.innerHTML = '<span style="position:static;background:none;padding:0"><b>＋</b>Своё фото</span><input type="file" accept="image/*" hidden>';
+up.querySelector('input').onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  if (st.upload) URL.revokeObjectURL(st.upload);
+  st.upload = URL.createObjectURL(f); st.pick = 'upload';
+  let img = up.querySelector('img'); if (!img) { img = document.createElement('img'); up.prepend(img); }
+  img.src = st.upload; draw();
+};
+exs.appendChild(up);
+document.getElementById('now').onchange = e => { st.now = !!e.target.files[0]; document.getElementById('now-ok').innerHTML = st.now ? '<span class="ok">✓ добавлено</span>' : ''; };
+
+document.querySelectorAll('.opts').forEach(box => {
+  const key = box.dataset.key;
+  C[key].forEach(o => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = o.name; b.dataset.id = o.id;
+    if (o.hint) b.title = o.hint;
+    b.onclick = () => { st[key] = o.id; if (key === 'technique' && st.pick !== 'upload') st.pick = (CFG.examples.find(x => x.technique === o.id) || {}).id || null; draw(); };
+    box.appendChild(b);
+  });
+});
+
+function draw(){
+  document.querySelectorAll('.opts').forEach(box => box.querySelectorAll('button').forEach(b => b.classList.toggle('on', st[box.dataset.key] === b.dataset.id)));
+  exs.querySelectorAll('.ex').forEach(b => b.classList.toggle('on', b.dataset.id === st.pick));
+  document.getElementById('demo-note').classList.toggle('on', st.pick === 'upload');
+  const p = E.cleanParams(D, st), e = E.estimate(D, p);
+  document.getElementById('tech').textContent = E.opt(CFG, 'technique', p.technique).name;
+  document.getElementById('sum').textContent = '≈ ' + e.price_min + '-' + e.price_max + ' BYN';
+  document.getElementById('time').textContent = '~' + dur(e.minutes) + ' в кресле';
+  document.getElementById('params').textContent = ['length', 'density', 'last'].map(k => E.opt(CFG, k, p[k]).name.toLowerCase()).join(', ');
+  document.getElementById('src').textContent = st.pick === 'upload' ? 'Своё фото: техника выбрана вручную (в демо)' :
+    st.pick ? 'Техника - по примеру «' + CFG.examples.find(x => x.id === st.pick).name + '»' : 'Техника выбрана вручную';
+}
+draw();
+
+/* coloring matrix from the same config */
+const L = C.length, mt = document.getElementById('matrix');
+const rng = p => p[0] + '-' + p[1];
+mt.innerHTML = '<thead><tr><th>BYN</th>' + L.map(l => '<th>' + l.name + '</th>').join('') + '</tr></thead><tbody>' +
+  C.technique.map(t => '<tr><td><b>' + t.name + '</b></td>' + L.map(l => '<td>' + rng(t.price[l.id]) + '</td>').join('') + '</tr>').join('') + '</tbody>';
+
+/* gallery placeholders: the salon's own Instagram photos go here */
+const WORKS = ['ex-balayage', 'work-ombre', 'ex-highlights', 'work-contrast', 'work-bob', 'ex-tone', 'work-pink', 'ex-bright'];
+const grid = document.getElementById('works-grid');
+WORKS.forEach(w => {
+  const d = document.createElement('div'); d.className = 'work';
+  d.innerHTML = '<img loading="lazy" alt="" src="../img/' + w + '.jpg"><span>Сюда - из Instagram</span>';
+  grid.appendChild(d);
+});
+})();
+</script>
+</body>
+</html>

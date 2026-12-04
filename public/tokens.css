@@ -1,0 +1,34 @@
+/* Shared design tokens for the Remake proposal, site, bot and Direct emulators: cool ash + graphite with a copper-toner accent. */
+@import url("https://fonts.googleapis.com/css2?family=Oranienbaum&family=Commissioner:wght@400;500;600;700&display=swap");
+
+:root{
+  --bg:#ECEAE6;          /* page: ash */
+  --surface:#FFFFFF;     /* cards */
+  --surface2:#E2DFD9;    /* raised / inputs */
+  --line:#D4CFC7;        /* hairlines */
+  --text:#18181A;        /* graphite */
+  --text2:#45423F;
+  --muted:#7D7872;
+  --accent:#A44A22;      /* the single accent: copper toner */
+  --accent-ink:#FFFFFF;  /* text on accent */
+  --accent-2:#843A1A;    /* accent hover */
+  --powder:#E6D5C8;      /* warm fill (copper tint) */
+  --powder-2:#F4EEE8;
+  --ok:#4C7D5E;
+  --danger:#B94A48;
+  --r:14px;
+  --pad:16px;            /* side gutter on phones */
+  --btn-h:52px;          /* fixed button height */
+  --font-head:"Oranienbaum",Georgia,serif;
+  --font:"Commissioner",system-ui,sans-serif;
+}
+
+/* Oranienbaum has one weight: never fake-bold it. */
+h1,h2,h3,[class*="head"]{font-synthesis:none}
+
+/* Buttons: fixed height, full width by default, no glow shadows. */
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:var(--btn-h);
+  border:0;border-radius:12px;background:var(--accent);color:var(--accent-ink);
+  font:600 15px/1 var(--font);letter-spacing:.01em;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn:disabled{background:#DAD5CF;color:#7D7872;cursor:default}
